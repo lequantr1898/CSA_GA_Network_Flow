@@ -1,0 +1,191 @@
+<html><head><style>
+body { font-family: 'Segoe UI'; font-size: 10.5pt; color: #172033; }
+h1 { font-size: 20pt; color: #111c33; margin-bottom: 2px; }
+h2 { font-size: 14.5pt; color: #1f2d52; margin-top: 26px; margin-bottom: 6px; }
+h3 { font-size: 11.5pt; color: #1f2d52; margin-top: 14px; margin-bottom: 4px; }
+p { margin-top: 4px; margin-bottom: 8px; line-height: 145%; }
+li { margin-bottom: 4px; }
+.phu { color: #56607a; }
+.nho { color: #56607a; font-size: 9.5pt; }
+.ga { color: #3d6fe0; }
+.csa { color: #c4600f; }
+.ok { color: #12865a; }
+.cong-thuc { font-family: 'Consolas'; font-size: 10.5pt; background-color: #f1f4fa; }
+.so { color: #2b4bbf; font-weight: 600; }
+th { background-color: #eef2fa; color: #1f2d52; text-align: left; }
+td.n { text-align: right; }
+</style></head>
+<body>
+
+<h1>Ứng dụng GA và Crow Search Algorithm cho bài toán Network flow</h1>
+<p class="phu">Đồ án kết thúc học phần môn Trí tuệ nhân tạo · Nhóm 4 · Viết bằng Python và PySide6</p>
+
+<a name="tong-quan"></a>
+<h2><span class="so">1</span>&nbsp; Ứng dụng này làm gì</h2>
+<p>Ứng dụng giải bài toán <b>chở hàng từ nhà máy qua kho tới cửa hàng với chi phí nhỏ nhất</b>, khi mỗi tuyến đường mở ra đều phải trả một khoản phí cố định. Hai thuật toán tìm kiếm cùng giải bài này trên cùng một mạng và cùng một ngân sách: <b class="ga">thuật toán di truyền (GA)</b> và <b class="csa">Crow Search Algorithm (CSA)</b>, thuật toán bầy quạ mà nhóm đã trình bày ở seminar. Bài chỉ dùng hai thuật toán này, không gọi bộ giải tối ưu có sẵn nào. Để biết mỗi thuật toán còn cách đích bao xa, kết quả được đo so với <b class="ok">mốc</b>: lời giải rẻ nhất mà chính GA và CSA từng tìm được khi chạy rất lâu.</p>
+<div align="center"><img src="hinh/ban_mang.png" width="720"></div>
+<p class="nho" align="center">Bài toán dựng thành một bàn máng nước: bể cao là nhà máy, chậu thấp là cửa hàng, bể dài hai bên là kho, mỗi máng là một tuyến. Cổng tô xanh là tuyến được mở trong lời giải tối ưu của mạng ví dụ.</p>
+<p>Thanh trên cùng của cửa sổ có ba chế độ:</p>
+<table cellspacing="0" cellpadding="7" border="1" style="border-color:#e2e7ef; border-collapse:collapse;" width="100%">
+<tr><th width="18%">Chế độ</th><th>Dùng để</th></tr>
+<tr><td><b>Trình diễn</b></td><td>Đi qua 12 kịch bản dựng sẵn bằng nút ‹ › hoặc phím mũi tên. Mỗi kịch bản tự điền thiết lập và tự chạy; dòng <i>Điều cần quan sát</i> nói nên chỉ cho người nghe điều gì. Dùng khi thuyết trình.</td></tr>
+<tr><td><b>Tự thử</b></td><td>Tự chọn thí nghiệm, mạng, tình huống, ngân sách, số lần chạy và tham số rồi bấm Chạy. Dùng khi thầy hỏi “thử đổi cái này xem”.</td></tr>
+<tr><td><b>Giới thiệu</b></td><td>Trang bạn đang đọc: bài toán, hai thuật toán, cách đo, kết quả và cách dùng ứng dụng.</td></tr>
+</table>
+
+<a name="bai-toan"></a>
+<h2><span class="so">2</span>&nbsp; Bài toán luồng mạng</h2>
+<p>Mạng gồm các <b>nút</b> và các <b>tuyến</b> một chiều. Nhà máy có <b>cung</b> (lượng hàng làm ra), cửa hàng có <b>cầu</b> (lượng hàng cần), kho chỉ trung chuyển: hàng vào bao nhiêu thì ra bấy nhiêu. Mỗi tuyến có ba con số:</p>
+<table cellspacing="0" cellpadding="7" border="1" style="border-color:#e2e7ef; border-collapse:collapse;" width="100%">
+<tr><th width="22%">Con số</th><th>Ý nghĩa</th></tr>
+<tr><td><b>Sức chứa u</b></td><td>Tuyến chở tối đa bao nhiêu đơn vị hàng.</td></tr>
+<tr><td><b>Cước c</b></td><td>Chi phí cho mỗi đơn vị hàng chở qua tuyến.</td></tr>
+<tr><td><b>Phí mở tuyến f</b></td><td>Trả một lần nếu tuyến có chở hàng, dù chở 1 hay 50 đơn vị.</td></tr>
+</table>
+<p>Một lời giải cho biết mỗi tuyến chở bao nhiêu hàng. Lời giải <b>hợp lệ</b> khi không tuyến nào chở quá sức chứa và mọi nút đều cân bằng. Mục tiêu là tổng chi phí nhỏ nhất:</p>
+<p class="cong-thuc">&nbsp; Chi phí = Σ c<sub>e</sub>·x<sub>e</sub> + Σ f<sub>e</sub>·[x<sub>e</sub> &gt; 0]</p>
+<h3>Mạng ví dụ</h3>
+<p>Mạng nhỏ dưới đây được dùng làm ví dụ trong cả trang: 2 nhà máy A (cung 40) và B (cung 35), 2 kho H1 và H2, 3 cửa hàng S1 (cần 25), S2 (cần 30), S3 (cần 20), và 10 tuyến e1 tới e10. Trong ứng dụng có ba cỡ mạng lớn hơn: <b>nhỏ</b> 18 tuyến, <b>vừa</b> 36 tuyến, <b>lớn</b> 136 tuyến.</p>
+<div align="center"><img src="hinh/mang_vi_du.png" width="560"></div>
+
+<a name="vi-sao-kho"></a>
+<h2><span class="so">3</span>&nbsp; Vì sao bài toán khó</h2>
+<p>Nếu không có phí mở tuyến, đây là bài <b>luồng chi phí nhỏ nhất</b> thường, có thuật toán chính xác chạy rất nhanh. Phí mở tuyến biến chi phí thành một hàm có bậc nhảy: chia hàng cho nhiều tuyến thì cước rẻ hơn nhưng phải trả nhiều khoản phí mở. Hình dưới cho thấy hai lời giải của mạng ví dụ:</p>
+<div align="center"><img src="hinh/hai_loi_giai.png" width="760"></div>
+<ul>
+<li><b>Bên trái</b>, rẻ nhất khi chỉ nhìn cước: chia hàng cho cả hai kho, mở 6 tuyến. Cước 605 nhưng phí mở 515, tổng <b>1.120</b>.</li>
+<li><b>Bên phải</b>, tối ưu thật (đã thử hết 1.024 cách chọn tuyến): bỏ hẳn kho H2, dồn hết qua kho H1, chỉ mở 5 tuyến. Cước tăng lên 645 nhưng phí mở chỉ 367, tổng <b>1.012</b>.</li>
+</ul>
+<p>Với <i>D</i> tuyến có 2<sup>D</sup> cách chọn tập tuyến mở. Mạng ví dụ chỉ có 2<sup>10</sup> = 1.024 cách nên thử hết được; mạng lớn 136 tuyến có khoảng 8,7 × 10<sup>40</sup> cách. Bài toán thuộc lớp <b>NP-khó</b>, vì thế cần đến GA và CSA.</p>
+
+<a name="ma-hoa"></a>
+<h2><span class="so">4</span>&nbsp; Mã hoá lời giải bằng khoá</h2>
+<p>GA và CSA tìm kiếm trên những dãy số. Ứng dụng cho mỗi tuyến một <b>khoá</b> <i>k</i> trong [0, 1]; một lời giải là một dãy <i>D</i> khoá. Bộ giải mã biến dãy khoá thành luồng hàng qua ba bước:</p>
+<ol>
+<li><b>Nắn chi phí</b> từng tuyến: <span class="cong-thuc">w = (c + f/u) × (0,25 + 1,5·k)</span>. Khoá nhỏ làm tuyến “rẻ” đi nên được ưu tiên; khoá lớn làm tuyến “đắt” lên nên bị tránh.</li>
+<li><b>Giải luồng chi phí nhỏ nhất chính xác</b> với chi phí đã nắn. Bộ giải do nhóm tự cài đặt (<i>luong_nho_nhat</i> trong giai_ma.py): lặp lại việc tìm đường rẻ nhất từ nguồn tới đích bằng Dijkstra có thế vị và đẩy hàng dọc đường đó; cạnh ngược cho phép lượt sau “trả hàng lại” nên kết quả là tối ưu.</li>
+<li><b>Tính chi phí thật</b> của luồng vừa tìm, gồm cả phí mở tuyến. Đây là điểm của dãy khoá; điểm càng thấp càng tốt.</li>
+</ol>
+<p><b>Mọi dãy khoá đều cho một luồng hợp lệ</b>, vì bước 2 luôn tôn trọng sức chứa và bảo toàn luồng; khoá chỉ đổi giá của tuyến chứ không đổi luật. GA và CSA vì vậy không bao giờ phải sửa lời giải hỏng. Khi mọi khoá bằng 0,5, w = c + f/u: đó là cách tuyến tính hoá cổ điển, và nó cho lời giải 1.120 ở mạng ví dụ. Với bộ khoá tốt (khoá nhỏ cho 5 tuyến e1, e3, e5, e6, e7), bộ giải mã cho đúng tối ưu 1.012.</p>
+<p>Mỗi lần giải mã một dãy khoá gọi là một <b>lần chấm điểm</b>. Lớp <i>MucTieu</i> đếm số lần chấm điểm, nên GA và CSA nhận đúng cùng một <b>ngân sách</b> để so sánh công bằng.</p>
+
+<a name="ga"></a>
+<h2><span class="so">5</span>&nbsp; <span class="ga">Thuật toán di truyền (GA)</span></h2>
+<p>GA bắt chước chọn lọc tự nhiên. Mỗi <b>cá thể</b> là một dãy khoá, mỗi khoá là một <b>gen</b>, độ thích nghi là chi phí thật. Mỗi thế hệ:</p>
+<ol>
+<li><b>Tinh hoa</b>: cá thể tốt nhất được chép thẳng sang thế hệ sau, nên lời giải tốt nhất không bao giờ mất.</li>
+<li><b>Chọn lọc giải đấu</b>: bốc ngẫu nhiên 2 cá thể, con rẻ hơn làm cha; làm lại để có mẹ.</li>
+<li><b>Lai BLX-α</b> (xác suất 0,9): mỗi gen con lấy ngẫu nhiên trong khoảng giữa gen cha và gen mẹ, nới rộng thêm α lần độ rộng khoảng về mỗi phía. Nếu không lai, con là bản sao của cha.</li>
+<li><b>Đột biến Gauss</b>: mỗi gen có xác suất 0,02 bị cộng nhiễu chuẩn độ lệch σ = 0,3, rồi kẹp về [0, 1].</li>
+<li>Lặp lại cho tới khi đủ quần thể mới; dừng khi hết ngân sách.</li>
+</ol>
+<div align="center"><img src="hinh/ga.png" width="560"></div>
+<p class="nho">Bàn lai gen: mỗi hàng là một gen, thước từ 0 tới 1. Con trượt nút tròn là gen cha, nút vuông là gen mẹ, khối xanh là gen con; dải xanh trên ray con là khoảng BLX-α mà gen con được rơi vào.</p>
+<table cellspacing="0" cellpadding="6" border="1" style="border-color:#e2e7ef; border-collapse:collapse;" width="100%">
+<tr><th>Tham số GA</th><th>Mặc định</th><th>Ý nghĩa</th></tr>
+<tr><td>Kích thước quần thể</td><td class="n">60</td><td>Số cá thể mỗi thế hệ.</td></tr>
+<tr><td>Xác suất lai</td><td class="n">0,9</td><td>Xác suất hai cha mẹ được lai thay vì chép.</td></tr>
+<tr><td>Hệ số α của BLX</td><td class="n">0,5</td><td>Độ nới rộng khoảng lai; lớn thì khám phá nhiều hơn.</td></tr>
+<tr><td>Độ lệch đột biến σ</td><td class="n">0,3</td><td>Độ lớn bước nhảy khi một gen bị đột biến.</td></tr>
+<tr><td>Cỡ giải đấu</td><td class="n">2</td><td>Lớn thì áp lực chọn lọc mạnh, dễ mất đa dạng.</td></tr>
+<tr><td>Xác suất đột biến mỗi gen</td><td class="n">0,02</td><td>Khoảng 2 trên 100 gen bị đột biến mỗi lần sinh con.</td></tr>
+</table>
+
+<a name="csa"></a>
+<h2><span class="so">6</span>&nbsp; <span class="csa">Crow Search Algorithm (CSA)</span></h2>
+<p>CSA lấy ý từ loài quạ: quạ giấu thức ăn và nhớ chỗ giấu; quạ hay lén bám theo con khác để ăn trộm; con bị bám, nếu phát hiện, sẽ đánh lừa kẻ bám. Mỗi quạ có một <b>vị trí</b> (dãy khoá đang thử) và một <b>trí nhớ</b> (dãy khoá tốt nhất nó từng tìm thấy). Mỗi lượt, với từng quạ <i>i</i>:</p>
+<ol>
+<li>Chọn <b>ngẫu nhiên</b> một quạ <i>k</i> để bám theo. Quạ <i>i</i> không biết con nào giấu thức ăn tốt nhất, nên bầy không đổ dồn về một chỗ quá sớm.</li>
+<li>Với xác suất 1 − AP, quạ <i>k</i> không hay biết, quạ <i>i</i> bay về phía chỗ giấu của nó:<br><span class="cong-thuc">&nbsp;x<sub>i</sub> ← x<sub>i</sub> + r × fl × (m<sub>k</sub> − x<sub>i</sub>)&nbsp;</span>&nbsp; với r ngẫu nhiên trong [0, 1].</li>
+<li>Với xác suất AP, quạ <i>k</i> phát hiện và đánh lừa: quạ <i>i</i> bị dắt tới một vị trí hoàn toàn ngẫu nhiên.</li>
+<li>Cả bầy bay xong thì chấm điểm vị trí mới; con nào tìm được chỗ tốt hơn trí nhớ thì nhớ chỗ mới.</li>
+</ol>
+<div align="center"><img src="hinh/csa.png" width="560"></div>
+<p class="nho">Bàn bầy quạ (thu về một chiều để dễ nhìn): hàng chốt phía sau là chi phí tại mỗi vị trí, chốt càng thấp càng tốt, chốt xanh lá là chỗ tốt nhất. Mỗi con quạ trượt trên ray riêng; cột cờ bên cạnh là chỗ giấu tốt nhất nó nhớ được.</p>
+<table cellspacing="0" cellpadding="6" border="1" style="border-color:#e2e7ef; border-collapse:collapse;" width="100%">
+<tr><th>Tham số CSA</th><th>Mặc định</th><th>Ý nghĩa</th></tr>
+<tr><td>Số quạ N</td><td class="n">60</td><td>Ít quạ: nhiều lượt bay nhưng dò ít chỗ. Nhiều quạ: dò rộng nhưng ít lượt.</td></tr>
+<tr><td>Xác suất phát hiện AP</td><td class="n">0,2</td><td>Lớn: hay nhảy ngẫu nhiên, khám phá nhiều. Bằng 0: luôn bám theo, chỉ khai thác.</td></tr>
+<tr><td>Độ dài bay fl</td><td class="n">1</td><td>Nhỏ hơn 1: tìm gần chỗ giấu. Lớn hơn 1: bay vượt qua chỗ giấu.</td></tr>
+</table>
+
+<a name="so-sanh"></a>
+<h2><span class="so">7</span>&nbsp; GA và CSA khác nhau ở đâu</h2>
+<table cellspacing="0" cellpadding="6" border="1" style="border-color:#e2e7ef; border-collapse:collapse;" width="100%">
+<tr><th width="22%"></th><th class="ga">GA</th><th class="csa">CSA</th></tr>
+<tr><td>Trí nhớ</td><td>Không có trí nhớ riêng, chỉ giữ một cá thể tinh hoa</td><td>Mỗi quạ nhớ chỗ tốt nhất của riêng nó</td></tr>
+<tr><td>Ai ảnh hưởng ai</td><td>Cha mẹ chọn bằng giải đấu: con tốt có lợi thế</td><td>Quạ để bám chọn ngẫu nhiên, không biết ai tốt</td></tr>
+<tr><td>Tạo lời giải mới</td><td>Lai từng gen giữa hai cha mẹ, đột biến hiếm</td><td>Bay cả dãy khoá về phía trí nhớ của quạ khác, hoặc nhảy ngẫu nhiên</td></tr>
+<tr><td>Nguồn khám phá</td><td>α của BLX và đột biến</td><td>AP và fl lớn hơn 1</td></tr>
+<tr><td>Số tham số</td><td>6</td><td>3</td></tr>
+</table>
+<p>Cả hai dùng chung bộ giải mã và chung một <i>MucTieu</i>, nên mọi khác biệt về kết quả đến từ cách tìm kiếm chứ không phải cách chấm điểm.</p>
+
+<a name="moc"></a>
+<h2><span class="so">8</span>&nbsp; <span class="ok">Mốc: thước đo độ lệch</span></h2>
+<p>Bài chỉ dùng GA và CSA, không gọi bộ giải tối ưu có sẵn nào, nên không có đáp án đúng đã chứng minh để so. Thay vào đó, mỗi mạng có một <b>mốc</b>: lời giải rẻ nhất mà GA và CSA từng tìm được trên mạng đó.</p>
+<ul>
+<li><b>Bảng tính sẵn</b> cho 54 mạng chuẩn (3 cỡ × hạt giống 1, 2, 3 × 6 tình huống): GA và CSA mỗi thuật toán chạy 6 lần, mỗi lần 40.000 lần chấm điểm, gấp 10 lần ngân sách lúc so sánh. Lời giải rẻ nhất được ghi lại cùng bộ khoá sinh ra nó, nên bấm <b>Mốc</b> trên hình mạng là xem được luồng hàng của nó.</li>
+<li>Mạng ngoài bảng (đổi hạt giống mạng, cắt một tuyến khác): mốc ban đầu là cách tuyến tính hoá.</li>
+<li>Trong lúc chạy, lần nào rẻ hơn mốc thì thành mốc mới, nên lệch không bao giờ âm.</li>
+</ul>
+<p class="cong-thuc">&nbsp; lệch (%) = 100 × (chi phí tìm được − chi phí mốc) / chi phí mốc</p>
+<p>Ví dụ ở mạng lớn, mốc là 7.991; nếu GA tìm được 8.232 thì lệch ≈ 3,02%. Lệch 0% là trúng mốc.</p>
+<p>Mốc không phải nghiệm tối ưu đã chứng minh: có thể vẫn còn lời giải rẻ hơn mà chưa ai tìm ra. Nhưng GA và CSA được đo bằng cùng một mốc, nên so sánh giữa hai thuật toán vẫn công bằng; kiểm định Mann-Whitney U còn so thẳng chi phí của hai bên nên không phụ thuộc mốc. Riêng tình huống <b>Không phí cố định</b>, bài trở thành luồng thường và bộ giải luồng tự viết cho ngay đáp án chính xác, nên ở đó mốc đúng là tối ưu.</p>
+
+<a name="ket-qua"></a>
+<h2><span class="so">9</span>&nbsp; Kết quả chính</h2>
+<p>Kết quả thật của 7 kịch bản đua trong chế độ Trình diễn (hạt giống 0, chạy lại ra đúng số này). Mỗi cấu hình chỉ chạy 1–10 lần nên còn dao động.</p>
+<div align="center"><img src="hinh/ket_qua.png" width="560"></div>
+<table cellspacing="0" cellpadding="6" border="1" style="border-color:#e2e7ef; border-collapse:collapse;" width="100%">
+<tr><th>#</th><th>Kịch bản</th><th class="ga">GA lệch</th><th class="csa">CSA lệch</th><th>Ai tốt hơn</th></tr>
+<tr><td>1</td><td>Mạng nhỏ (18 tuyến)</td><td class="n">0,00%</td><td class="n">0,00%</td><td>Ngang nhau, cả hai trúng mốc</td></tr>
+<tr><td>2</td><td>Mạng vừa, 10 lần</td><td class="n">0,00% (10/10)</td><td class="n">0,10% (8/10)</td><td>GA</td></tr>
+<tr><td>3</td><td>Mạng lớn (136 tuyến)</td><td class="n">3,43%</td><td class="n">5,36%</td><td>GA</td></tr>
+<tr><td>4</td><td>Phí cố định cao</td><td class="n">6,05%</td><td class="n">4,24%</td><td><b class="csa">CSA</b></td></tr>
+<tr><td>5</td><td>Đường bị chặn</td><td class="n">1,03%</td><td class="n">1,55%</td><td>GA</td></tr>
+<tr><td>6</td><td>Sức chứa chặt</td><td class="n">0,43%</td><td class="n">0,89%</td><td>GA</td></tr>
+<tr><td>7</td><td>Không phí cố định (kiểm chứng)</td><td class="n">0,00%</td><td class="n">0,00%</td><td>Ngang nhau, đúng như lý thuyết</td></tr>
+</table>
+<p>Khảo sát tham số trên mạng lớn (ngân sách 2.000): CSA tốt nhất với khoảng 30–60 quạ, AP = 0 và fl = 1, còn fl = 3 kém hẳn (lệch 10,28%); GA tốt hơn khi đột biến ít (0,005). So 6 tình huống trên mạng vừa: cắt một tuyến là khó nhất, GA tốt hơn ở 4 tình huống, CSA ở 1, hoà 1.</p>
+
+<a name="cach-dung"></a>
+<h2><span class="so">10</span>&nbsp; Cách dùng ứng dụng</h2>
+<h3>Trình diễn</h3>
+<ol>
+<li>Ứng dụng mở sẵn ở chế độ này và tự chạy kịch bản 1.</li>
+<li>Bấm nút <b>›</b> hoặc phím <b>→</b> để sang kịch bản sau; <b>‹</b> hoặc <b>←</b> để quay lại; nút <b>Tất cả kịch bản</b> để nhảy thẳng tới một kịch bản. Bấm khi đang chạy thì ứng dụng tự dừng lượt cũ rồi mới chuyển.</li>
+<li>Đọc dòng <b>Điều cần quan sát</b>, xem kết quả hiện dần, rồi đọc dải kết luận màu xanh ở đáy màn hình khi chạy xong.</li>
+</ol>
+<h3>Tự thử</h3>
+<ol>
+<li>Chọn <b>thí nghiệm</b>: Đua GA và CSA, Khảo sát tham số, hoặc So sánh 6 tình huống.</li>
+<li>Chọn <b>mạng</b> (Nhỏ, Vừa, Lớn), <b>tình huống</b>, <b>ngân sách chấm điểm</b> và <b>số lần chạy</b>. Hàng dưới đổi theo thí nghiệm: chọn thuật toán, tham số và các giá trị muốn khảo sát, tuyến bị cắt.</li>
+<li>Bấm <b>Tham số</b> nếu muốn đổi tham số GA, CSA hoặc hạt giống; bấm <b>Chạy</b> (hoặc phím Space).</li>
+</ol>
+<h3>Màn kết quả</h3>
+<table cellspacing="0" cellpadding="6" border="1" style="border-color:#e2e7ef; border-collapse:collapse;" width="100%">
+<tr><td width="24%"><b>Đua GA và CSA</b></td><td>Luồng hàng chạy trên mạng (chọn xem GA, CSA hay Mốc; nút <b>Phát lại</b> cho xem lời giải tốt dần lên), hai thẻ điểm độ lệch, đường lời giải tốt dần lên.</td></tr>
+<tr><td><b>Khảo sát tham số</b></td><td>Biểu đồ độ lệch theo từng giá trị tham số và bảng xếp hạng giá trị tốt nhất.</td></tr>
+<tr><td><b>So sánh 6 tình huống</b></td><td>Biểu đồ cột GA và CSA, bảng ai tốt hơn ở từng tình huống.</td></tr>
+<tr><td><b>Bảng số</b></td><td>Bốn trang: <i>Tổng hợp</i> (tốt nhất, trung vị, trung bình, xấu nhất, độ lệch so với mốc, số lần trúng mốc, lần chấm điểm tìm ra lời giải); <i>Kiểm định GA – CSA</i> (Mann-Whitney U, giá trị p, A12 và kết luận); <i>Từng lần chạy</i> (kèm hạt giống để chạy lại); <i>Phân bố</i>. Trang nào cũng xuất được ra CSV.</td></tr>
+<tr><td><b>Lưu hình</b></td><td>Lưu từng hình, hoặc tất cả hình vào một thư mục, ra PNG nét gấp 3 hoặc SVG. Hình xuất ra có sẵn tiêu đề, dòng mô tả thiết lập và thời điểm xuất, đưa thẳng vào báo cáo được.</td></tr>
+</table>
+<p><b>Phím tắt:</b> ← → đổi kịch bản · Space chạy hoặc dừng · F11 toàn màn hình · Esc thoát toàn màn hình.</p>
+
+<a name="ben-trong"></a>
+<h2><span class="so">11</span>&nbsp; Bên trong ứng dụng PySide6</h2>
+<p>Giao diện viết bằng PySide6 (thư viện Qt chính thức cho Python). Thuật toán chạy ở một <b>luồng phụ</b> (<i>threading.Thread</i> trong chay_nen.py) và ghi kết quả vào <i>MucTieu</i>; luồng giao diện dùng một <b>QTimer</b> điểm mỗi 250 ms để đọc kết quả và vẽ lại. Nhờ vậy cửa sổ không bao giờ đứng, kể cả khi một lượt chạy kéo dài cả phút.</p>
+<div align="center"><img src="hinh/hai_luong.png" width="560"></div>
+<p class="nho">Bàn hai luồng: (1) máy thuật toán ở luồng phụ chấm điểm liên tục, (2) khay MucTieu đầy dần, (3) đồng hồ QTimer điểm mỗi 250 ms, (4) màn hình giao diện chỉ vẽ lại khi đồng hồ điểm, nên luôn chậm hơn luồng phụ tối đa một nhịp.</p>
+<table cellspacing="0" cellpadding="6" border="1" style="border-color:#e2e7ef; border-collapse:collapse;" width="100%">
+<tr><th width="30%">Thư mục, tệp</th><th>Việc</th></tr>
+<tr><td><b>luongmang/</b></td><td>Thuật toán, không phụ thuộc giao diện: mang.py (sinh mạng, 6 tình huống), giai_ma.py (bộ giải luồng tự viết, giải mã khoá, MucTieu), ga.py, csa.py, tot_nhat.py (mốc đo độ lệch), thong_ke.py.</td></tr>
+<tr><td><b>ung_dung/cua_so.py</b></td><td>Cửa sổ chính: ba chế độ, dải thiết lập, màn kết quả.</td></tr>
+<tr><td><b>ung_dung/chay_nen.py</b></td><td>Chạy GA, CSA ở luồng phụ, gom kết quả, tính mốc và độ lệch.</td></tr>
+<tr><td><b>ung_dung/hinh_ve.py</b></td><td>Các hình vẽ bằng QPainter: mạng có hàng chạy, đường hội tụ, khảo sát, tình huống.</td></tr>
+<tr><td><b>ung_dung/kich_ban.py</b></td><td>12 kịch bản demo; thêm kịch bản chỉ cần thêm một dòng.</td></tr>
+<tr><td><b>ung_dung/kieu.py</b></td><td>Màu sắc, cỡ chữ tự co giãn theo màn hình, biểu tượng, bảng kiểu QSS.</td></tr>
+</table>
+<p class="phu">Mọi lần chạy đều có hạt giống ngẫu nhiên: chạy lại với cùng thiết lập sẽ ra đúng kết quả cũ. Chạy <i>python kiem_tra.py</i> sau mỗi lần sửa mã để tự kiểm tra.</p>
+</body></html>
