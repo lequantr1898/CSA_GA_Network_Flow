@@ -126,7 +126,7 @@ td.n { text-align: right; }
 <p>Bài chỉ dùng GA và CSA, không gọi bộ giải tối ưu có sẵn nào, nên không có đáp án đúng đã chứng minh để so. Thay vào đó, mỗi mạng có một <b>mốc</b>: lời giải rẻ nhất mà GA và CSA từng tìm được trên mạng đó.</p>
 <ul>
 <li><b>Bảng tính sẵn</b> cho 54 mạng chuẩn (3 cỡ × hạt giống 1, 2, 3 × 6 tình huống): GA và CSA mỗi thuật toán chạy 6 lần, mỗi lần 40.000 lần chấm điểm, gấp 10 lần ngân sách lúc so sánh. Lời giải rẻ nhất được ghi lại cùng bộ khoá sinh ra nó, nên bấm <b>Mốc</b> trên hình mạng là xem được luồng hàng của nó.</li>
-<li>Mạng ngoài bảng (đổi hạt giống mạng, cắt một tuyến khác): mốc ban đầu là cách tuyến tính hoá.</li>
+<li>Mạng ngoài bảng (đổi hạt giống mạng, cắt một tuyến khác): mốc ban đầu là lời giải của bộ khoá trung tính (mọi khoá bằng 0,5).</li>
 <li>Trong lúc chạy, lần nào rẻ hơn mốc thì thành mốc mới, nên lệch không bao giờ âm.</li>
 </ul>
 <p class="cong-thuc">&nbsp; lệch (%) = 100 × (chi phí tìm được − chi phí mốc) / chi phí mốc</p>
