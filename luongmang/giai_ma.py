@@ -81,7 +81,7 @@ def giai_ma(mang, khoa):
 
 
 def tuyen_tinh_hoa(mang):
-    """Mốc so sánh: cách giải tuyến tính hoá cổ điển (mọi khoá bằng 0.5)."""
+    """Lời giải của bộ khoá trung tính (mọi khoá bằng 0.5): chi phí gốc c + f/u. Dùng làm mốc tạm và để tự kiểm tra, không dùng để so sánh."""
     return giai_ma(mang, [0.5] * mang.D)
 
 
