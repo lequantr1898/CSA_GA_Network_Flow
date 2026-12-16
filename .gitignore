@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Trình soạn thảo và hệ điều hành
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Node (chỉ dùng khi dựng lại hình trong _hinh/)
+node_modules/
+
+# Tài liệu làm việc của nhóm, không đưa lên repo (ứng dụng không cần)
+_hinh/
+nghien_cuu.html
+PHAN_CONG.md
+*.zip
