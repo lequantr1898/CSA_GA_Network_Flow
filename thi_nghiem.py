@@ -1,6 +1,6 @@
-"""Chạy thí nghiệm GA và CSA, đo độ lệch so với lời giải tốt nhất đã biết và so với cách tuyến tính hoá.
+"""Chạy thí nghiệm GA và CSA, đo độ lệch so với lời giải tốt nhất đã biết. Chỉ so GA với CSA, không so với thuật toán khác.
 
-Mốc của mỗi mạng là lời giải rẻ nhất giữa bảng tính sẵn (tim_tot_nhat.py), cách tuyến tính hoá và mọi lần chạy GA, CSA
+Mốc của mỗi mạng là lời giải rẻ nhất giữa bảng tính sẵn (tim_tot_nhat.py), lời giải của bộ khoá trung tính và mọi lần chạy GA, CSA
 của chính thí nghiệm này (xem luongmang/tot_nhat.py). Không dùng bộ giải nào ngoài GA và CSA.
 
 Ví dụ:
@@ -22,13 +22,12 @@ import sys
 import time
 from pathlib import Path
 
-from luongmang import (THUAT_TOAN, TINH_HUONG, MucTieu, doc_a12, lech, mann_whitney, moc_ban_dau, moc_tot_hon, sinh_mang,
-                       tuyen_tinh_hoa)
+from luongmang import THUAT_TOAN, TINH_HUONG, MucTieu, doc_a12, lech, mann_whitney, moc_ban_dau, moc_tot_hon, sinh_mang
 
 MAU = {"GA": "#c2257a", "CSA": "#c98200"}
 
 
-def ve_hoi_tu(lich, moc, tuyen_tinh, ten, duong_dan):
+def ve_hoi_tu(lich, moc, ten, duong_dan):
     """Độ lệch so với mốc (%) trung bình qua các lần chạy, theo số lần chấm điểm."""
     try:
         import matplotlib
@@ -41,9 +40,9 @@ def ve_hoi_tu(lich, moc, tuyen_tinh, ten, duong_dan):
         n = min(len(l) for l in cac_lan)
         tb = [statistics.mean(lech(l[i], moc) for l in cac_lan) for i in range(n)]
         ax.plot(range(1, n + 1), tb, color=MAU[tt], lw=2, label=f"{tt} (trung bình {len(cac_lan)} lần)")
-    ax.axhline(lech(tuyen_tinh, moc), color="#556275", ls="--", lw=1.2, label="tuyến tính hoá")
     ax.axhline(0, color="#087f5e", lw=1.2, label="tốt nhất đã biết (mốc)")
     ax.set_yscale("symlog", linthresh=1)
+    ax.set_ylim(bottom=0)                           # độ lệch so với mốc không bao giờ âm
     ax.set_xlabel("số lần chấm điểm")
     ax.set_ylabel("lệch so với mốc (%)")
     ax.set_title(f"Hội tụ trên mạng {ten}")
@@ -84,7 +83,6 @@ def main():
         for hg in a.hat_giong.split(","):
             goc = sinh_mang(co, int(hg))
             for m in [goc.tinh_huong(t) for t in a.tinh_huong.split(",")]:
-                tt, _ = tuyen_tinh_hoa(m)
                 chay = {}                                         # thuật toán -> [(lần, MucTieu, giây)]
                 for ten, thuat_toan in THUAT_TOAN.items():
                     for lan in range(a.so_lan):
@@ -93,12 +91,11 @@ def main():
                         thuat_toan(mt, m.D, random.Random(f"{ten}-{m.ten}-{lan}"))
                         chay.setdefault(ten, []).append((lan, mt, time.perf_counter() - t0))
                 moc = moc_tot_hon(moc_ban_dau(m), [mt for ds in chay.values() for _, mt, _ in ds])
-                print(f"\n=== Mạng {m.ten}: {m.D} cạnh · mốc {moc.chi_phi:g} (từ {moc.nguon}) · tuyến tính hoá {tt:g} "
-                      f"({lech(tt, moc):+.2f}%)")
+                print(f"\n=== Mạng {m.ten}: {m.D} cạnh · mốc {moc.chi_phi:g} (từ {moc.nguon})")
                 lech_tt = {}
                 for ten, ds in chay.items():
                     cac_lan = [dict(mang=m.ten, D=m.D, thuat_toan=ten, lan=lan, chi_phi=mt.tot_nhat, moc=moc.chi_phi,
-                                    nguon_moc=moc.nguon, tuyen_tinh_hoa=tt, lech_phan_tram=round(lech(mt.tot_nhat, moc), 4),
+                                    nguon_moc=moc.nguon, lech_phan_tram=round(lech(mt.tot_nhat, moc), 4),
                                     trung_moc=abs(lech(mt.tot_nhat, moc)) < 1e-9, thoi_gian=round(giay, 3)) for lan, mt, giay in ds]
                     chi_tiet += cac_lan
                     lech_ds = lech_tt[ten] = [r["lech_phan_tram"] for r in cac_lan]
@@ -109,7 +106,7 @@ def main():
                     print(f"  {ten:>4}: trúng mốc {dong['trung_moc']}/{a.so_lan} · lệch TB {dong['lech_tb']}% "
                           f"(± {dong['lech_do_lech_chuan']}) · xấu nhất {dong['lech_xau_nhat']}% · {dong['thoi_gian_tb']}s/lần")
                 kiem_dinh.append(so_sanh(m, lech_tt["GA"], lech_tt["CSA"]))
-                ve_hoi_tu({ten: [mt.lich_su for _, mt, _ in ds] for ten, ds in chay.items()}, moc, tt, m.ten,
+                ve_hoi_tu({ten: [mt.lich_su for _, mt, _ in ds] for ten, ds in chay.items()}, moc, m.ten,
                           ra / f"hoi_tu_{m.ten}.png")
 
     for ten_tep, dong in (("chi_tiet.csv", chi_tiet), ("tong_hop.csv", tong_hop), ("kiem_dinh.csv", kiem_dinh)):
