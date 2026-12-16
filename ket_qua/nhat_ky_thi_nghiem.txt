@@ -1,92 +1,92 @@
 
-=== Mạng nho-1: 18 cạnh · mốc 3312 (từ bảng tính sẵn) · tuyến tính hoá 3887 (+17.36%)
-    GA: trúng mốc 29/30 · lệch TB 0.005% (± 0.027) · xấu nhất 0.151% · 0.36s/lần
-   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.33s/lần
+=== Mạng nho-1: 18 cạnh · mốc 3312 (từ bảng tính sẵn)
+    GA: trúng mốc 29/30 · lệch TB 0.005% (± 0.027) · xấu nhất 0.151% · 0.4s/lần
+   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.38s/lần
   Mann-Whitney U = 465, z = +0.97, p = 0.3337 · A12 (GA tốt hơn) = 0.48, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
 
-=== Mạng nho-1-phi_cao: 18 cạnh · mốc 7858 (từ bảng tính sẵn) · tuyến tính hoá 9853 (+25.39%)
-    GA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.34s/lần
+=== Mạng nho-1-phi_cao: 18 cạnh · mốc 7858 (từ bảng tính sẵn)
+    GA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.4s/lần
+   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.39s/lần
+  Mann-Whitney U = 450, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
+
+=== Mạng nho-2: 18 cạnh · mốc 3777 (từ bảng tính sẵn)
+    GA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.49s/lần
+   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.41s/lần
+  Mann-Whitney U = 450, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
+
+=== Mạng nho-2-phi_cao: 18 cạnh · mốc 9131 (từ bảng tính sẵn)
+    GA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.43s/lần
+   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.4s/lần
+  Mann-Whitney U = 450, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
+
+=== Mạng nho-3: 18 cạnh · mốc 3617 (từ bảng tính sẵn)
+    GA: trúng mốc 28/30 · lệch TB 0.044% (± 0.166) · xấu nhất 0.663% · 0.38s/lần
+   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.48s/lần
+  Mann-Whitney U = 480, z = +1.40, p = 0.1607 · A12 (GA tốt hơn) = 0.47, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
+
+=== Mạng nho-3-phi_cao: 18 cạnh · mốc 8632 (từ bảng tính sẵn)
+    GA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.33s/lần
    CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.33s/lần
   Mann-Whitney U = 450, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
 
-=== Mạng nho-2: 18 cạnh · mốc 3777 (từ bảng tính sẵn) · tuyến tính hoá 4362 (+15.49%)
-    GA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.38s/lần
-   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.38s/lần
-  Mann-Whitney U = 450, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
-
-=== Mạng nho-2-phi_cao: 18 cạnh · mốc 9131 (từ bảng tính sẵn) · tuyến tính hoá 10029 (+9.83%)
-    GA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.4s/lần
-   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.38s/lần
-  Mann-Whitney U = 450, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
-
-=== Mạng nho-3: 18 cạnh · mốc 3617 (từ bảng tính sẵn) · tuyến tính hoá 3958 (+9.43%)
-    GA: trúng mốc 28/30 · lệch TB 0.044% (± 0.166) · xấu nhất 0.663% · 0.35s/lần
-   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.35s/lần
-  Mann-Whitney U = 480, z = +1.40, p = 0.1607 · A12 (GA tốt hơn) = 0.47, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
-
-=== Mạng nho-3-phi_cao: 18 cạnh · mốc 8632 (từ bảng tính sẵn) · tuyến tính hoá 9929 (+15.03%)
-    GA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.36s/lần
-   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.34s/lần
-  Mann-Whitney U = 450, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
-
-=== Mạng vua-1: 36 cạnh · mốc 4356 (từ bảng tính sẵn) · tuyến tính hoá 5049 (+15.91%)
-    GA: trúng mốc 29/30 · lệch TB 0.06% (± 0.326) · xấu nhất 1.814% · 0.81s/lần
+=== Mạng vua-1: 36 cạnh · mốc 4356 (từ bảng tính sẵn)
+    GA: trúng mốc 29/30 · lệch TB 0.06% (± 0.326) · xấu nhất 1.814% · 0.79s/lần
    CSA: trúng mốc 22/30 · lệch TB 0.064% (± 0.114) · xấu nhất 0.459% · 0.78s/lần
   Mann-Whitney U = 349, z = -2.40, p = 0.0165 · A12 (GA tốt hơn) = 0.61, hiệu ứng nhỏ · GA tốt hơn có ý nghĩa
 
-=== Mạng vua-1-phi_cao: 36 cạnh · mốc 9778 (từ bảng tính sẵn) · tuyến tính hoá 10707 (+9.50%)
-    GA: trúng mốc 29/30 · lệch TB 0.06% (± 0.321) · xấu nhất 1.79% · 0.79s/lần
-   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.79s/lần
+=== Mạng vua-1-phi_cao: 36 cạnh · mốc 9778 (từ bảng tính sẵn)
+    GA: trúng mốc 29/30 · lệch TB 0.06% (± 0.321) · xấu nhất 1.79% · 0.85s/lần
+   CSA: trúng mốc 30/30 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.87s/lần
   Mann-Whitney U = 465, z = +0.97, p = 0.3337 · A12 (GA tốt hơn) = 0.48, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
 
-=== Mạng vua-2: 36 cạnh · mốc 4398 (từ bảng tính sẵn) · tuyến tính hoá 5289 (+20.26%)
-    GA: trúng mốc 25/30 · lệch TB 0.091% (± 0.247) · xấu nhất 1.228% · 0.9s/lần
-   CSA: trúng mốc 23/30 · lệch TB 0.397% (± 0.77) · xấu nhất 1.955% · 0.85s/lần
+=== Mạng vua-2: 36 cạnh · mốc 4398 (từ bảng tính sẵn)
+    GA: trúng mốc 25/30 · lệch TB 0.091% (± 0.247) · xấu nhất 1.228% · 1.0s/lần
+   CSA: trúng mốc 23/30 · lệch TB 0.397% (± 0.77) · xấu nhất 1.955% · 0.95s/lần
   Mann-Whitney U = 406.5, z = -0.91, p = 0.3626 · A12 (GA tốt hơn) = 0.55, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
 
-=== Mạng vua-2-phi_cao: 36 cạnh · mốc 10047 (từ bảng tính sẵn) · tuyến tính hoá 11418 (+13.65%)
-    GA: trúng mốc 15/30 · lệch TB 1.857% (± 1.874) · xấu nhất 4.28% · 0.87s/lần
-   CSA: trúng mốc 7/30 · lệch TB 2.971% (± 1.74) · xấu nhất 6.699% · 0.87s/lần
+=== Mạng vua-2-phi_cao: 36 cạnh · mốc 10047 (từ bảng tính sẵn)
+    GA: trúng mốc 15/30 · lệch TB 1.857% (± 1.874) · xấu nhất 4.28% · 0.99s/lần
+   CSA: trúng mốc 7/30 · lệch TB 2.971% (± 1.74) · xấu nhất 6.699% · 0.98s/lần
   Mann-Whitney U = 310.5, z = -2.14, p = 0.0322 · A12 (GA tốt hơn) = 0.66, hiệu ứng vừa · GA tốt hơn có ý nghĩa
 
-=== Mạng vua-3: 36 cạnh · mốc 4924 (từ bảng tính sẵn) · tuyến tính hoá 5476 (+11.21%)
-    GA: trúng mốc 3/30 · lệch TB 0.043% (± 0.135) · xấu nhất 0.772% · 0.91s/lần
-   CSA: trúng mốc 4/30 · lệch TB 0.101% (± 0.155) · xấu nhất 0.67% · 0.87s/lần
+=== Mạng vua-3: 36 cạnh · mốc 4924 (từ bảng tính sẵn)
+    GA: trúng mốc 3/30 · lệch TB 0.043% (± 0.135) · xấu nhất 0.772% · 0.99s/lần
+   CSA: trúng mốc 4/30 · lệch TB 0.101% (± 0.155) · xấu nhất 0.67% · 0.96s/lần
   Mann-Whitney U = 374, z = -1.44, p = 0.1505 · A12 (GA tốt hơn) = 0.58, hiệu ứng nhỏ · không khác biệt có ý nghĩa
 
-=== Mạng vua-3-phi_cao: 36 cạnh · mốc 11307 (từ bảng tính sẵn) · tuyến tính hoá 12145 (+7.41%)
-    GA: trúng mốc 5/30 · lệch TB 0.611% (± 0.333) · xấu nhất 1.53% · 0.91s/lần
-   CSA: trúng mốc 0/30 · lệch TB 0.91% (± 0.509) · xấu nhất 2.706% · 0.88s/lần
+=== Mạng vua-3-phi_cao: 36 cạnh · mốc 11307 (từ bảng tính sẵn)
+    GA: trúng mốc 5/30 · lệch TB 0.611% (± 0.333) · xấu nhất 1.53% · 1.04s/lần
+   CSA: trúng mốc 0/30 · lệch TB 0.91% (± 0.509) · xấu nhất 2.706% · 0.97s/lần
   Mann-Whitney U = 324, z = -2.58, p = 0.0100 · A12 (GA tốt hơn) = 0.64, hiệu ứng vừa · GA tốt hơn có ý nghĩa
 
-=== Mạng lon-1: 136 cạnh · mốc 7991 (từ bảng tính sẵn) · tuyến tính hoá 9052 (+13.28%)
-    GA: trúng mốc 0/30 · lệch TB 2.542% (± 0.902) · xấu nhất 4.78% · 4.51s/lần
+=== Mạng lon-1: 136 cạnh · mốc 7991 (từ bảng tính sẵn)
+    GA: trúng mốc 0/30 · lệch TB 2.542% (± 0.902) · xấu nhất 4.78% · 4.87s/lần
    CSA: trúng mốc 0/30 · lệch TB 4.237% (± 1.12) · xấu nhất 6.495% · 4.91s/lần
   Mann-Whitney U = 110, z = -5.02, p = 0.0000 · A12 (GA tốt hơn) = 0.88, hiệu ứng lớn · GA tốt hơn có ý nghĩa
 
-=== Mạng lon-1-phi_cao: 136 cạnh · mốc 17846 (từ bảng tính sẵn) · tuyến tính hoá 19879 (+11.39%)
-    GA: trúng mốc 5/30 · lệch TB 2.199% (± 2.029) · xấu nhất 6.831% · 4.55s/lần
-   CSA: trúng mốc 4/30 · lệch TB 2.578% (± 2.324) · xấu nhất 6.971% · 4.43s/lần
+=== Mạng lon-1-phi_cao: 136 cạnh · mốc 17846 (từ bảng tính sẵn)
+    GA: trúng mốc 5/30 · lệch TB 2.199% (± 2.029) · xấu nhất 6.831% · 4.59s/lần
+   CSA: trúng mốc 4/30 · lệch TB 2.578% (± 2.324) · xấu nhất 6.971% · 5.04s/lần
   Mann-Whitney U = 418.5, z = -0.46, p = 0.6450 · A12 (GA tốt hơn) = 0.53, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
 
-=== Mạng lon-2: 136 cạnh · mốc 8588 (từ bảng tính sẵn) · tuyến tính hoá 9897 (+15.24%)
-    GA: trúng mốc 1/30 · lệch TB 2.338% (± 1.574) · xấu nhất 4.821% · 4.58s/lần
-   CSA: trúng mốc 0/30 · lệch TB 4.953% (± 1.457) · xấu nhất 8.104% · 4.74s/lần
+=== Mạng lon-2: 136 cạnh · mốc 8588 (từ bảng tính sẵn)
+    GA: trúng mốc 1/30 · lệch TB 2.338% (± 1.574) · xấu nhất 4.821% · 5.1s/lần
+   CSA: trúng mốc 0/30 · lệch TB 4.953% (± 1.457) · xấu nhất 8.104% · 5.5s/lần
   Mann-Whitney U = 106.5, z = -5.07, p = 0.0000 · A12 (GA tốt hơn) = 0.88, hiệu ứng lớn · GA tốt hơn có ý nghĩa
 
-=== Mạng lon-2-phi_cao: 136 cạnh · mốc 18399 (từ lượt chạy này) · tuyến tính hoá 23366 (+27.00%)
-    GA: trúng mốc 2/30 · lệch TB 3.688% (± 1.78) · xấu nhất 7.163% · 4.54s/lần
-   CSA: trúng mốc 0/30 · lệch TB 6.961% (± 1.498) · xấu nhất 11.033% · 5.11s/lần
+=== Mạng lon-2-phi_cao: 136 cạnh · mốc 18399 (từ bảng tính sẵn)
+    GA: trúng mốc 2/30 · lệch TB 3.688% (± 1.78) · xấu nhất 7.163% · 4.6s/lần
+   CSA: trúng mốc 0/30 · lệch TB 6.961% (± 1.498) · xấu nhất 11.033% · 4.68s/lần
   Mann-Whitney U = 68, z = -5.64, p = 0.0000 · A12 (GA tốt hơn) = 0.92, hiệu ứng lớn · GA tốt hơn có ý nghĩa
 
-=== Mạng lon-3: 136 cạnh · mốc 9078 (từ bảng tính sẵn) · tuyến tính hoá 10068 (+10.91%)
-    GA: trúng mốc 0/30 · lệch TB 1.395% (± 0.772) · xấu nhất 3.602% · 4.73s/lần
-   CSA: trúng mốc 0/30 · lệch TB 1.792% (± 0.899) · xấu nhất 3.866% · 4.61s/lần
+=== Mạng lon-3: 136 cạnh · mốc 9078 (từ bảng tính sẵn)
+    GA: trúng mốc 0/30 · lệch TB 1.395% (± 0.772) · xấu nhất 3.602% · 5.04s/lần
+   CSA: trúng mốc 0/30 · lệch TB 1.792% (± 0.899) · xấu nhất 3.866% · 4.7s/lần
   Mann-Whitney U = 337, z = -1.66, p = 0.0962 · A12 (GA tốt hơn) = 0.63, hiệu ứng nhỏ · không khác biệt có ý nghĩa
 
-=== Mạng lon-3-phi_cao: 136 cạnh · mốc 19891 (từ bảng tính sẵn) · tuyến tính hoá 23816 (+19.73%)
-    GA: trúng mốc 5/30 · lệch TB 1.89% (± 2.188) · xấu nhất 7.979% · 4.65s/lần
-   CSA: trúng mốc 0/30 · lệch TB 3.8% (± 1.393) · xấu nhất 8.004% · 4.74s/lần
+=== Mạng lon-3-phi_cao: 136 cạnh · mốc 19891 (từ bảng tính sẵn)
+    GA: trúng mốc 5/30 · lệch TB 1.89% (± 2.188) · xấu nhất 7.979% · 5.07s/lần
+   CSA: trúng mốc 0/30 · lệch TB 3.8% (± 1.393) · xấu nhất 8.004% · 5.24s/lần
   Mann-Whitney U = 178, z = -4.02, p = 0.0001 · A12 (GA tốt hơn) = 0.80, hiệu ứng lớn · GA tốt hơn có ý nghĩa
 
 Đã ghi kết quả vào C:\Python_BT\DoAn_NetworkFlow\ket_qua

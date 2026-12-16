@@ -1,32 +1,32 @@
 
-=== Mạng vua-1: 36 cạnh · mốc 4356 (từ bảng tính sẵn) · tuyến tính hoá 5049 (+15.91%)
-    GA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.8s/lần
-   CSA: trúng mốc 7/10 · lệch TB 0.087% (± 0.148) · xấu nhất 0.459% · 0.79s/lần
+=== Mạng vua-1: 36 cạnh · mốc 4356 (từ bảng tính sẵn)
+    GA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.79s/lần
+   CSA: trúng mốc 7/10 · lệch TB 0.087% (± 0.148) · xấu nhất 0.459% · 0.78s/lần
   Mann-Whitney U = 35, z = -1.76, p = 0.0776 · A12 (GA tốt hơn) = 0.65, hiệu ứng vừa · không khác biệt có ý nghĩa
 
-=== Mạng vua-1-phi_cao: 36 cạnh · mốc 9778 (từ bảng tính sẵn) · tuyến tính hoá 10707 (+9.50%)
-    GA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.79s/lần
+=== Mạng vua-1-phi_cao: 36 cạnh · mốc 9778 (từ bảng tính sẵn)
+    GA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.76s/lần
    CSA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.79s/lần
   Mann-Whitney U = 50, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
 
-=== Mạng vua-1-phi_thap: 36 cạnh · mốc 2238 (từ bảng tính sẵn) · tuyến tính hoá 2300 (+2.77%)
+=== Mạng vua-1-phi_thap: 36 cạnh · mốc 2238 (từ bảng tính sẵn)
     GA: trúng mốc 8/10 · lệch TB 0.098% (± 0.198) · xấu nhất 0.536% · 0.81s/lần
-   CSA: trúng mốc 4/10 · lệch TB 0.331% (± 0.362) · xấu nhất 0.983% · 0.77s/lần
+   CSA: trúng mốc 4/10 · lệch TB 0.331% (± 0.362) · xấu nhất 0.983% · 0.78s/lần
   Mann-Whitney U = 31.5, z = -1.54, p = 0.1241 · A12 (GA tốt hơn) = 0.69, hiệu ứng vừa · không khác biệt có ý nghĩa
 
-=== Mạng vua-1-chat: 36 cạnh · mốc 4745 (từ bảng tính sẵn) · tuyến tính hoá 5272 (+11.11%)
+=== Mạng vua-1-chat: 36 cạnh · mốc 4745 (từ bảng tính sẵn)
     GA: trúng mốc 5/10 · lệch TB 0.169% (± 0.169) · xấu nhất 0.337% · 0.95s/lần
-   CSA: trúng mốc 0/10 · lệch TB 0.554% (± 0.308) · xấu nhất 1.307% · 0.94s/lần
+   CSA: trúng mốc 0/10 · lệch TB 0.554% (± 0.308) · xấu nhất 1.307% · 0.93s/lần
   Mann-Whitney U = 15, z = -2.89, p = 0.0039 · A12 (GA tốt hơn) = 0.85, hiệu ứng lớn · GA tốt hơn có ý nghĩa
 
-=== Mạng vua-1-cat_tuyen: 35 cạnh · mốc 4808 (từ bảng tính sẵn) · tuyến tính hoá 5359 (+11.46%)
-    GA: trúng mốc 7/10 · lệch TB 0.443% (± 0.677) · xấu nhất 1.477% · 0.82s/lần
-   CSA: trúng mốc 6/10 · lệch TB 0.701% (± 0.91) · xấu nhất 2.579% · 0.86s/lần
+=== Mạng vua-1-cat_tuyen: 35 cạnh · mốc 4808 (từ bảng tính sẵn)
+    GA: trúng mốc 7/10 · lệch TB 0.443% (± 0.677) · xấu nhất 1.477% · 0.9s/lần
+   CSA: trúng mốc 6/10 · lệch TB 0.701% (± 0.91) · xấu nhất 2.579% · 0.83s/lần
   Mann-Whitney U = 43.5, z = -0.54, p = 0.5877 · A12 (GA tốt hơn) = 0.56, hiệu ứng nhỏ · không khác biệt có ý nghĩa
 
-=== Mạng vua-1-khong_phi: 36 cạnh · mốc 1073 (từ bảng tính sẵn) · tuyến tính hoá 1073 (+0.00%)
-    GA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.88s/lần
-   CSA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.81s/lần
+=== Mạng vua-1-khong_phi: 36 cạnh · mốc 1073 (từ bảng tính sẵn)
+    GA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.94s/lần
+   CSA: trúng mốc 10/10 · lệch TB 0.0% (± 0.0) · xấu nhất 0.0% · 0.86s/lần
   Mann-Whitney U = 50, z = +0.00, p = 1.0000 · A12 (GA tốt hơn) = 0.50, hiệu ứng không đáng kể · không khác biệt có ý nghĩa
 
 Đã ghi kết quả vào C:\Python_BT\DoAn_NetworkFlow\ket_qua\tinh_huong
