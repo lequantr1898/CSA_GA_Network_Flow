@@ -1,0 +1,8 @@
+Dò GA trên mạng lon-1 (136 cạnh, mốc 7991 từ bảng tính sẵn), 5 lần mỗi cấu hình
+
+  {'kich_thuoc': 30, 'giai_dau': 3, 'sigma': 0.15, 'p_dot_bien': None}: lệch TB 8.36%
+
+Mặc định: 2.46% · tốt nhất: {'kich_thuoc': 30, 'giai_dau': 3, 'sigma': 0.15, 'p_dot_bien': None} với 8.36%
+Kiểm lại trên lon-2 (136 cạnh), 5 lần: mặc định 1.32% (xấu nhất 1.80%) → cấu hình mới 5.53% (xấu nhất 8.36%)
+Kiểm lại trên lon-3 (136 cạnh), 5 lần: mặc định 1.60% (xấu nhất 2.24%) → cấu hình mới 4.83% (xấu nhất 5.57%)
+Kiểm lại trên vua-2 (36 cạnh), 5 lần: mặc định 0.00% (xấu nhất 0.00%) → cấu hình mới 0.88% (xấu nhất 2.91%)

@@ -1,0 +1,8 @@
+Dò CSA trên mạng lon-1 (136 cạnh, mốc 7991 từ bảng tính sẵn), 5 lần mỗi cấu hình
+
+  {'so_qua': 30, 'AP': 0.1, 'fl': 2}: lệch TB 6.08%
+
+Mặc định: 3.57% · tốt nhất: {'so_qua': 30, 'AP': 0.1, 'fl': 2} với 6.08%
+Kiểm lại trên lon-2 (136 cạnh), 5 lần: mặc định 6.14% (xấu nhất 8.64%) → cấu hình mới 6.89% (xấu nhất 7.44%)
+Kiểm lại trên lon-3 (136 cạnh), 5 lần: mặc định 2.57% (xấu nhất 4.02%) → cấu hình mới 2.31% (xấu nhất 4.97%)
+Kiểm lại trên vua-2 (36 cạnh), 5 lần: mặc định 0.00% (xấu nhất 0.00%) → cấu hình mới 1.45% (xấu nhất 2.96%)
