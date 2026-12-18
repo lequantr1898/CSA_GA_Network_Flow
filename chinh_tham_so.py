@@ -44,7 +44,7 @@ def main():
     a = p.parse_args()
 
     ten, thuat_toan = a.thuat_toan, THUAT_TOAN[a.thuat_toan]
-    so = lambda v: int(v) if float(v).is_integer() else float(v)      # kich_thuoc, giai_dau cần số nguyên
+    so = lambda v: None if v == "None" else int(v) if float(v).is_integer() else float(v)   # None: p_dot_bien = 1/D
     truc = [(k, [so(v) for v in vals.split(",")]) for k, vals in (muc.split("=") for muc in a.luoi.split(";"))]
     m = mang_tu_ten(a.mang)
     moc = moc_ban_dau(m)                       # mốc cố định suốt lần dò, để các cấu hình so được với nhau
