@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QComboBox, QDialog, Q
                                QVBoxLayout, QWidget)
 from luongmang import CO_MANG, TINH_HUONG
 
-from . import hinh_ve
+from . import hinh_ve, ma_nguon
 from .hang_so import NGAN_SACH, SO_LAN, TEN_CO, TEN_LOAI, TEN_TINH_HUONG, THAM_SO
 from .hinh_ve import so_vn
 from .kich_ban import KICH_BAN
@@ -229,6 +229,7 @@ class DungGiaoDien:
         dau = QHBoxLayout()
         self.nhan_tom_tat = QLabel(objectName="tom_tat")
         dau.addWidget(self.nhan_tom_tat, 1)
+        dau.addWidget(nut("Mã nguồn", "nut_mo", lambda: ma_nguon.hop(self).exec(), "ma"))
         dau.addWidget(nut("Bảng số", "nut_mo", self.mo_bang_so, "bang"))
         self.nut_luu = nut("Lưu hình", "nut_mo", self.menu_luu, "luu")
         dau.addWidget(self.nut_luu)
