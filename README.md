@@ -2,7 +2,7 @@
 
 # GA và CSA cho bài toán luồng mạng có phí cố định
 
-**Đồ án cuối kỳ môn Trí tuệ nhân tạo · Nhóm 4**
+**Đồ án cuối kỳ môn Trí tuệ nhân tạo · Nhóm 8**
 
 Genetic Algorithm · Crow Search Algorithm · Python · PySide6
 
